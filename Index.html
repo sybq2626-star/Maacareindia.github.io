@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="MaaCare India — bilingual pregnancy education in English and Hindi.">
+<meta name="theme-color" content="#5b315d">
+<title>MaaCare India | Pregnancy Care</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --plum: #5b315d;
+  --plum-dark: #402441;
+  --coral: #f28c75;
+  --mint: #bfe8d2;
+  --cream: #fff8f4;
+  --ink: #252329;
+  --muted: #6c6870;
+  --line: #eadfe0;
+  --danger: #b42318;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--cream);
+  font-family: Inter, Arial, sans-serif;
+  line-height: 1.55;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 6%;
+  background: #fffaf8ee;
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(14px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--plum);
+  font-size: 1.25rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.mark {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  color: white;
+  font-size: 22px;
+  border-radius: 50% 50% 45% 45%;
+  background: linear-gradient(135deg, var(--coral), var(--plum));
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.links a {
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.lang,
+.btn {
+  padding: 10px 15px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.lang {
+  color: var(--ink);
+  background: white;
+  border: 1px solid #d9cdd5;
+}
+
+.btn {
+  color: white;
+  background: var(--plum);
+  border: 0;
+}
+
+.btn.alt {
+  color: #351d35;
+  background: var(--coral);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 42px;
+  align-items: center;
+  padding: 72px 6% 48px;
+}
+
+.eyebrow {
+  color: var(--plum);
+  font-weight: 800;
+}
+
+.hero h1 {
+  max-width: 750px;
+  margin: 12px 0;
+  color: var(--plum);
+  font-size: clamp(2.6rem, 6vw, 5rem);
+  line-height: 1.02;
+}
+
+.hero p {
+  max-width: 680px;
+  color: var(--muted);
+  font-size: 1.12rem;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.hero-art {
+  display: grid;
+  min-height: 330px;
+  place-items: center;
+  font-size: 7rem;
+  border-radius: 45% 55% 52% 48%;
+  background:
+    radial-gradient(circle at 45% 38%, #fff 0 7%, transparent 8%),
+    linear-gradient(145deg, #e0d9ff, #ffdacf);
+  box-shadow: 0 20px 55px #5b315d2b;
+}
+
+.section {
+  padding: 34px 6%;
+}
+
+.section h2 {
+  margin: 10px 0 20px;
+  color: var(--plum);
+  font-size: 2rem;
+}
+
+.tracker {
+  padding: 26px;
+  color: white;
+  border-radius: 24px;
+  background: var(--plum);
+}
+
+.tracker h2 {
+  margin-top: 0;
+  color: white;
+}
+
+.tracker input {
+  margin: 5px 3px;
+  padding: 11px;
+  border: 0;
+  border-radius: 9px;
+}
+
+.result {
+  margin-top: 14px;
+  color: #ffe0cb;
+  font-weight: 600;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 17px;
+}
+
+.card {
+  padding: 21px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  box-shadow: 0 8px 22px #5b315d0c;
+}
+
+.card h3 {
+  margin: 6px 0;
+  color: var(--plum);
+}
+
+.tag {
+  display: inline-block;
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border-radius: 30px;
+  background: var(--mint);
+}
+
+.warning {
+  padding: 19px;
+  background: #fff0ee;
+  border-left: 5px solid var(--danger);
+  border-radius: 12px;
+}
+
+.notice {
+  padding: 18px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.disclaimer {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+footer {
+  margin-top: 30px;
+  padding: 35px 6%;
+  color: white;
+  background: #241525;
+}
+
+footer a {
+  color: white;
+}
+
+@media (max-width: 760px) {
+  .links a {
+    display: none;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 42px;
+  }
+
+  .hero-art {
+    min-height: 230px;
+    font-size: 5rem;
+  }
+
+  .hero h1 {
+    font-size: 3rem;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="brand">
+    <span class="mark" aria-hidden="true">♡</span>
+    <span>MaaCare India</span>
+  </div>
+
+  <div class="links">
+    <a href="#tracker">Tracker</a>
+    <a href="#topics">Topics</a>
+    <a href="#safety">Safety</a>
+    <button class="lang" id="languageButton" type="button">
+      हिंदी / EN
+    </button>
+  </div>
+</nav>
+
+<main>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">
+      Bilingual • Calm • Evidence-informed
+    </div>
+
+    <h1 id="heroTitle">
+      Pregnancy care, made simple.
+    </h1>
+
+    <p id="heroText">
+      Week-by-week guidance for food, rest, exercise, tests, medicines,
+      work, birth preparation and baby care—in English and हिंदी.
+    </p>
+
+    <div class="hero-buttons">
+      <button class="btn" type="button" onclick="scrollToId('tracker')">
+        Start tracking / शुरू करें
+      </button>
+
+      <button class="btn alt" type="button" onclick="scrollToId('safety')">
+        Emergency signs
+      </button>
+    </div>
+  </div>
+
+  <div class="hero-art" role="img" aria-label="Mother and baby illustration">
+    🤰
+  </div>
+</section>
+
+<section class="section" id="tracker">
+  <div class="tracker">
+    <h2>Pregnancy Tracker / गर्भावस्था ट्रैकर</h2>
+
+    <p>
+      Enter the first day of your last menstrual period.
+      This is an estimate, not a diagnosis.
+    </p>
+
+    <label for="lmp">Last menstrual period:</label>
+    <br>
+
+    <input id="lmp" type="date">
+
+    <button class="btn alt" type="button" onclick="calculateDueDate()">
+      Calculate / निकालें
+    </button>
+
+    <div class="result" id="trackerResult" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="section" id="topics">
+  <h2>Explore MaaCare / जानकारी देखें</h2>
+
+  <div class="grid">
+
+    <article class="card">
+      <span class="tag">01</span>
+      <h3>Week-by-week / सप्ताह-दर-सप्ताह</h3>
+      <p>
+        Baby development, body changes, trimester guidance
+        and weekly checklists.
+      </p>
+    </article>
+
+    <article class="card">
+      <span class="tag">02</span>
+      <h3>Food & nutrition / भोजन</h3>
+      <p>
+        Indian meal ideas, iron, folate, calcium, hydration,
+        caffeine and food safety.
+      </p>
+    </article>
+
+    <article class="card">
+      <span class="tag">03</span>
+      <h3>Rest & movement / आराम</h3>
+      <p>
+        Sleep, walking, prenatal movement, posture, travel
+        and daily activity.
+      </p>
+    </article>
+
+    <article class="card">
+      <span class="tag">04</span>
+      <h3>Work & lifestyle / काम</h3>
+      <p>
+        Office setup, lifting, shifts, stress, skincare,
+        dental care and relationships.
+      </p>
+    </article>
+
+    <article class="card">
+      <span class="tag">05</span>
+      <h3>Medicines & tests / दवाइयाँ</h3>
+      <p>
+        Medicine safety, supplements, scans, blood tests
+        and visit preparation.
+      </p>
+    </article>
+
+    <article class="card">
+      <span class="tag">06</span>
+      <h3>Birth & baby / डिलीवरी</h3>
+      <p>
+        Birth plan, hospital bag, newborn care
+        and postpartum recovery.
+      </p>
+    </article>
+
+    <article class="card">
+      <span class="tag">07</span>
+      <h3>Wellness journal / जर्नल</h3>
+      <p>
+        Track symptoms, mood, sleep, water, blood pressure
+        and baby movements.
+      </p>
+    </article>
+
+    <article class="card">
+      <span class="tag">08</span>
+      <h3>Smart helpers / स्मार्ट टूल्स</h3>
+      <p>
+        Food lookup, medicine information, reminders
+        and voice-friendly reading.
+      </p>
+    </article>
+
+  </div>
+</section>
+
+<section class="section" id="safety">
+
+  <div class="warning">
+    <strong>Emergency signs / आपातकालीन संकेत</strong>
+
+    <p>
+      Heavy bleeding, severe abdominal pain, seizures, fainting,
+      severe breathing difficulty, severe headache with vision changes,
+      fever, or reduced baby movements need urgent medical help.
+      Contact local emergency services or go to a hospital—
+      do not wait for an online answer.
+    </p>
+  </div>
+
+  <div class="notice" style="margin-top:18px">
+    <h3>Medicine safety / दवा सुरक्षा</h3>
+
+    <p>
+      Do not start, stop or change a medicine, supplement or herbal
+      product without advice from a qualified healthcare professional.
+      MaaCare India provides education, not diagnosis or prescriptions.
+    </p>
+  </div>
+
+  <p class="disclaimer">
+    Medical disclaimer: Pregnancy advice is individual.
+    This demo is educational and must be medically reviewed
+    before public launch.
+  </p>
+
+</section>
+
+</main>
+
+<footer>
+  <h2>MaaCare India</h2>
+
+  <p>
+    Pregnancy ki har jaankari, English aur हिंदी mein.
+  </p>
+
+  <p>
+    <a href="https://www.who.int/publications/i/item/9789241549912"
+       target="_blank" rel="noopener">
+      WHO guidance
+    </a>
+    ·
+    <a href="https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/"
+       target="_blank" rel="noopener">
+      NHS week guide
+    </a>
+    ·
+    <a href="https://search.ipindia.gov.in/"
+       target="_blank" rel="noopener">
+      Trademark search
+    </a>
+  </p>
+</footer>
+
+<script>
+function scrollToId(id) {
+  document.getElementById(id).scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function calculateDueDate() {
+  const value = document.getElementById("lmp").value;
+  const output = document.getElementById("trackerResult");
+
+  if (!value) {
+    output.textContent = "Please select a date / कृपया तारीख चुनें।";
+    return;
+  }
+
+  const lmp = new Date(value + "T00:00:00");
+  const dueDate = new Date(lmp);
+
+  dueDate.setDate(dueDate.getDate() + 280);
+
+  const today = new Date();
+  const daysPassed = Math.max(
+    0,
+    Math.floor((today - lmp) / 86400000)
+  );
+
+  const week = Math.min(42, Math.floor(daysPassed / 7));
+
+  output.textContent =
+    "Estimated due date: " +
+    dueDate.toLocaleDateString("en-IN") +
+    " · Approx. week: " +
+    week +
+    " · Please confirm with your healthcare professional.";
+}
+
+document
+  .getElementById("languageButton")
+  .addEventListener("click", function () {
+    const title = document.getElementById("heroTitle");
+    const text = document.getElementById("heroText");
+
+    const isHindi = title.dataset.hindi === "true";
+
+    if (!isHindi) {
+      title.textContent =
+        "Pregnancy ki har baat, आसान भाषा में।";
+
+      text.textContent =
+        "Food, आराम, exercise, tests, medicines, काम, delivery aur baby care ki जानकारी—English aur हिंदी mein.";
+
+      title.dataset.hindi = "true";
+    } else {
+      title.textContent =
+        "Pregnancy care, made simple.";
+
+      text.textContent =
+        "Week-by-week guidance for food, rest, exercise, tests, medicines, work, birth preparation and baby care—in English and हिंदी.";
+
+      title.dataset.hindi = "false";
+    }
+  });
+</script>
+
+</body>
+</html>
